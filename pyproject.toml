@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "testsift"
+version = "0.1.0"
+description = "Run only the tests a change can affect, across Python, JS/TS, Go, Rust and JVM, and see exactly why."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Celalettin Durğaç" }]
+keywords = ["testing", "ci", "test-selection", "monorepo", "git"]
+classifiers = ["Programming Language :: Python :: 3", "License :: OSI Approved :: MIT License", "Topic :: Software Development :: Testing"]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+testsift = "testsift.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/celaldrg/testsift"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/testsift"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
