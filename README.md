@@ -72,6 +72,12 @@ pipx install git+https://github.com/celaldrg/testsift
 python3 testsift.pyz select --base origin/main
 ```
 
+## Example
+
+<p align="center"><img src="assets/demo.gif" alt="Recorded run: git status, testsift select, testsift why and the pytest output format on the demo monorepo" width="860"></p>
+
+A real recording on the demo monorepo from `examples/` (a Python service, a TypeScript web app and a Go CLI in one repo): `select` lists the 4 affected tests with import chains, `why` shows that `test_export.py` was picked both by history (`tax.py` and that test changed together 4 times) and because `export.py` mentions the edited JSON fixture, and `-f pytest` prints exactly the arguments to hand to pytest.
+
 ## Usage
 
 ```bash
